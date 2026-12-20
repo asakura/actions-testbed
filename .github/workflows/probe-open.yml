@@ -1,0 +1,28 @@
+name: probe-open
+on:
+  workflow_dispatch:
+  push:
+    branches: [probe/base]
+permissions: {}
+jobs:
+  open:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Open a PR with GITHUB_TOKEN
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --depth=1 --branch probe/base "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" w
+          cd w
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b probe/head
+          mkdir -p doc && date > doc/probe.txt
+          git add doc && git commit -qm "docs: probe"
+          git push -f origin probe/head
+          gh pr create --repo "${GITHUB_REPOSITORY}" --base probe/base --head probe/head --title "probe: do not merge" --body "Probe for held runs. Do not merge." --draft
