@@ -1,0 +1,13 @@
+name: caller
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions: {}
+jobs:
+  bump-sentinel:
+    uses: ./.github/workflows/bump-sentinel.yml
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: write
+      statuses: write
