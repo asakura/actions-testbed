@@ -1,0 +1,13 @@
+name: cargo
+on:
+  push:
+    branches: [probe/cargo]
+permissions: {}
+jobs:
+  update-cargo-lock:
+    permissions:
+      contents: read
+    uses: asakura/actions/.github/workflows/update-cargo-lock.yml@9f928c91be7a18114fb0227b9f1ada94ddad60af
+    secrets:
+      app-id: ${{ secrets.APP_ID }}
+      app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
