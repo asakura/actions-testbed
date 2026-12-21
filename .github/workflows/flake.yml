@@ -7,7 +7,7 @@ jobs:
   update-flake-lock:
     permissions:
       contents: read
-    uses: asakura/actions/.github/workflows/update-flake-lock.yml@0843f09412d51a8a5919443f186f59c840cf7e22
+    uses: asakura/actions/.github/workflows/update-flake-lock.yml@0c1a57c62ff52aaeb0f4d3242e5c8f24206b849e
     secrets:
       app-id: ${{ secrets.APP_ID }}
       app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
