@@ -1,0 +1,20 @@
+name: probe
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions: {}
+defaults:
+  run:
+    shell: bash
+jobs:
+  probe:
+    name: probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Print who ran this
+        env:
+          ACTOR: ${{ github.actor }}
+          EVENT: ${{ github.event_name }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: echo "actor=${ACTOR} event=${EVENT} pr-author=${PR_AUTHOR}"
