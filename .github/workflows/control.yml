@@ -1,0 +1,27 @@
+name: control
+on:
+  push:
+    branches: [probe/driver-ctl]
+permissions: {}
+defaults:
+  run:
+    shell: bash
+jobs:
+  open-pr:
+    name: open-pr
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # create the probe branch
+      pull-requests: write # open the draft pull request
+    steps:
+      - name: Create branch and draft PR as github-actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api --method POST "repos/${GH_REPO}/git/refs" -f ref=refs/heads/probe/ctl-pr -f sha="${SHA}"
+          gh pr create --draft --base main --head probe/ctl-pr \
+            --title "do not merge: probe GITHUB_TOKEN pull request" \
+            --body "Control: same flow as the App probe, with GITHUB_TOKEN. Do not merge."
