@@ -7,7 +7,7 @@ jobs:
   update-cargo-lock:
     permissions:
       contents: read
-    uses: asakura/actions/.github/workflows/update-cargo-lock.yml@9f928c91be7a18114fb0227b9f1ada94ddad60af
+    uses: asakura/actions/.github/workflows/update-cargo-lock.yml@807341949d3aa25b970790041aa34d9a41260e2a
     secrets:
       app-id: ${{ secrets.APP_ID }}
       app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
