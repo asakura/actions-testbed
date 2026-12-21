@@ -1,0 +1,13 @@
+name: flake
+on:
+  push:
+    branches: [probe/flake]
+permissions: {}
+jobs:
+  update-flake-lock:
+    permissions:
+      contents: read
+    uses: asakura/actions/.github/workflows/update-flake-lock.yml@0843f09412d51a8a5919443f186f59c840cf7e22
+    secrets:
+      app-id: ${{ secrets.APP_ID }}
+      app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
